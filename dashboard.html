@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University - Panel</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .panel-shadow {
+            box-shadow: 0 2px 4px rgba(63, 81, 181, 0.05), 0 10px 20px rgba(63, 81, 181, 0.04);
+        }
+
+        .feedback.success {
+            color: #115e2e;
+        }
+
+        .feedback.error {
+            color: #ba1a1a;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-variant": "#e3e1ea",
+                        "on-background": "#1a1b22",
+                        "on-secondary-container": "#6c5000",
+                        "primary-container": "#3f51b5",
+                        "secondary-container": "#fdc003",
+                        "surface-dim": "#dbd9e2",
+                        "surface-tint": "#4355b9",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#bac3ff",
+                        "inverse-surface": "#2f3037",
+                        "on-tertiary-fixed": "#301400",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "on-primary-fixed": "#00105c",
+                        "secondary-fixed-dim": "#fabd00",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f2eff9",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface": "#fbf8ff",
+                        "secondary": "#785900",
+                        "tertiary-container": "#8f4700",
+                        "on-primary-container": "#cacfff",
+                        "inverse-primary": "#bac3ff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-bright": "#fbf8ff",
+                        "surface-container-low": "#f4f2fc",
+                        "on-surface-variant": "#454652",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#6c3400",
+                        "on-primary-fixed-variant": "#293ca0",
+                        "on-surface": "#1a1b22",
+                        "surface-container-highest": "#e3e1ea",
+                        "secondary-fixed": "#ffdf9e",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c5c5d4",
+                        "on-primary": "#ffffff",
+                        "primary": "#24389c",
+                        "background": "#fbf8ff",
+                        "surface-container-high": "#e9e7f0",
+                        "primary-fixed": "#dee0ff",
+                        "surface-container": "#efedf6",
+                        "on-tertiary-container": "#ffc7a2",
+                        "error": "#ba1a1a",
+                        "outline": "#757684",
+                        "on-secondary-fixed": "#261a00"
+                    },
+                    spacing: {
+                        "margin-page": "40px"
+                    },
+                    fontFamily: {
+                        body: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-body text-on-background min-h-screen relative overflow-x-hidden">
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-[25%] -left-[12%] w-[38%] h-[50%] rounded-full bg-primary/5 blur-[130px]"></div>
+        <div class="absolute top-[40%] -right-[15%] w-[42%] h-[55%] rounded-full bg-secondary-container/10 blur-[135px]"></div>
+    </div>
+
+    <main class="relative z-10 max-w-6xl mx-auto px-4 md:px-margin-page py-8 md:py-10">
+        <section class="bg-white border border-outline-variant rounded-xl panel-shadow p-5 md:p-8">
+            <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-outline-variant pb-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary">school</span>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.14em] text-outline">University</p>
+                        <h1 class="text-2xl font-semibold text-primary">Panel de estudiantes</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs rounded-full border border-outline-variant bg-surface-container-low px-3 py-1 text-on-surface-variant">Sesion segura OTP</span>
+                    <button type="button" id="logout-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant bg-white px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low transition-colors">
+                        <span class="material-symbols-outlined text-base">logout</span>
+                        Cerrar sesion
+                    </button>
+                </div>
+            </header>
+
+            <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <section class="lg:col-span-4 rounded-xl border border-outline-variant bg-surface-container-low p-4 md:p-5">
+                    <h2 class="text-lg font-semibold text-on-surface mb-1">Nuevo / Editar estudiante</h2>
+                    <p class="text-sm text-on-surface-variant mb-4">Completa los campos y guarda cambios.</p>
+
+                    <form id="student-form" class="space-y-4" action="">
+                        <input type="hidden" id="student-id">
+                        <div class="space-y-1.5">
+                            <label for="name" class="text-xs uppercase tracking-wider font-semibold text-on-surface-variant">Nombre</label>
+                            <input type="text" id="name" name="name" required minlength="2" placeholder="Digite nombre"
+                                class="w-full rounded-lg border-outline-variant bg-white text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="age" class="text-xs uppercase tracking-wider font-semibold text-on-surface-variant">Edad</label>
+                            <input type="number" id="age" name="age" required min="1" placeholder="Digite su edad"
+                                class="w-full rounded-lg border-outline-variant bg-white text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="grade" class="text-xs uppercase tracking-wider font-semibold text-on-surface-variant">Nota</label>
+                            <input type="number" id="grade" name="grade" required min="0" max="5" step="0.1" placeholder="Digite nota 0-5"
+                                class="w-full rounded-lg border-outline-variant bg-white text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20" />
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <button type="submit" id="submit-btn" class="inline-flex items-center justify-center rounded-lg bg-primary text-on-primary px-4 py-2.5 text-sm font-medium hover:bg-surface-tint transition-colors">Guardar</button>
+                            <button type="button" id="cancel-btn" class="inline-flex items-center justify-center rounded-lg border border-outline-variant bg-white px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container-low transition-colors">Cancelar</button>
+                        </div>
+                    </form>
+
+                    <div id="feedback" class="feedback mt-3 text-sm min-h-[20px]" aria-live="polite"></div>
+                </section>
+
+                <section class="lg:col-span-8 rounded-xl border border-outline-variant bg-white">
+                    <div class="flex items-center justify-between gap-3 px-4 md:px-5 py-4 border-b border-outline-variant">
+                        <h2 class="text-lg font-semibold text-on-surface">Listado de estudiantes</h2>
+                        <div id="count-chip" class="text-xs rounded-full bg-primary-fixed text-on-primary-fixed px-3 py-1">0 registros</div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full">
+                            <thead class="bg-surface-container-low">
+                                <tr>
+                                    <th class="text-left text-xs uppercase tracking-wider text-on-surface-variant font-semibold px-4 md:px-5 py-3">ID</th>
+                                    <th class="text-left text-xs uppercase tracking-wider text-on-surface-variant font-semibold px-4 md:px-5 py-3">Nombre</th>
+                                    <th class="text-left text-xs uppercase tracking-wider text-on-surface-variant font-semibold px-4 md:px-5 py-3">Edad</th>
+                                    <th class="text-left text-xs uppercase tracking-wider text-on-surface-variant font-semibold px-4 md:px-5 py-3">Nota</th>
+                                    <th class="text-left text-xs uppercase tracking-wider text-on-surface-variant font-semibold px-4 md:px-5 py-3">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-list" class="divide-y divide-outline-variant"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <div class="fixed top-0 left-0 w-full h-1 bg-primary"></div>
+    <script src="dashboard.js"></script>
+</body>
+</html>
