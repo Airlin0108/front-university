@@ -1,4 +1,4 @@
-const API_BASE = "https://front-university.onrender.com";
+const API_BASE = "https://university-2-yy3l.onrender.com";
 const STUDENTS_URL = `${API_BASE}/students`;
 const TOKEN_STORAGE_KEY = "university_auth_token";
 const LOGIN_PATH = "index.html";

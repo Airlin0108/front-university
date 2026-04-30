@@ -1,4 +1,4 @@
-const API_BASE = "https://front-university.onrender.com";
+const API_BASE = "https://university-2-yy3l.onrender.com";
 const AUTH_REQUEST_OTP_URL = `${API_BASE}/auth/request-otp`;
 const AUTH_VERIFY_OTP_URL = `${API_BASE}/auth/verify-otp`;
 const TOKEN_STORAGE_KEY = "university_auth_token";
